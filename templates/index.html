@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Answering Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Question Answering Agent</h1>
+        <form id="questionForm">
+            <form id="questionForm">
+    <input type="text" id="question" name="question" placeholder="Ask any question..." required>
+    <button type="submit">Ask</button>
+</form>
+
+        </form>
+        <div id="answer"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("questionForm");
+        const answerDiv = document.getElementById("answer");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            answerDiv.innerHTML = "<p>⏳ Generating answer...</p>";
+            const formData = new FormData(form);
+            const response = await fetch("/ask", {
+                method: "POST",
+                body: formData
+            });
+            const data = await response.json();
+            answerDiv.innerHTML = `<p>${data.answer}</p>`;
+        });
+    </script>
+</body>
+</html>

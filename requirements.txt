@@ -1,0 +1,14 @@
+# requirements.txt
+python-dotenv
+sentence-transformers
+transformers
+torch
+chromadb==0.4.6
+requests
+numpy
+langchain
+langchain-google-genai
+chromadb
+python-dotenv
+tiktoken
+langchain-text-splitters
